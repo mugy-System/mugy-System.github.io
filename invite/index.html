@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お買い物メイト｜ご紹介</title>
+<meta property="og:title" content="お買い物メイト">
+<meta property="og:description" content="買い物リストを家族や仲間と共有できるアプリ">
+<meta property="og:image" content="https://mugy-system.github.io/invite/icon.png">
+<style>
+  body { margin: 0; background: #F7F8F7; color: #1F2A24; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 40px 22px 60px; text-align: center; }
+  .icon { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+  h1 { font-size: 26px; margin: 18px 0 6px; }
+  .lead { color: #5C6B62; font-size: 15px; line-height: 1.7; margin: 0 0 28px; }
+  .dl { display: block; background: #1F2A24; color: #fff; text-decoration: none; font-size: 17px; font-weight: 700; padding: 16px; border-radius: 14px; }
+  .dl.off { background: #B8C2BC; pointer-events: none; }
+  .soon { font-size: 13px; color: #6B7A71; margin-top: 8px; }
+  .code { margin-top: 28px; background: #fff; border: 2px solid #2F9E6E; border-radius: 16px; padding: 18px; }
+  .code .label { font-size: 14px; color: #2F9E6E; font-weight: 700; }
+  .code .num { font-size: 34px; font-weight: 800; letter-spacing: 4px; margin: 6px 0 10px; }
+  .copy { background: #2F9E6E; color: #fff; border: 0; border-radius: 12px; font-size: 15px; font-weight: 700; padding: 11px 26px; }
+  .how { text-align: left; font-size: 14px; color: #3A4740; line-height: 1.8; margin-top: 22px; padding-left: 1.2em; }
+  .foot { margin-top: 36px; font-size: 12px; color: #8A968F; }
+  .foot a { color: #8A968F; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.png" alt="お買い物メイト">
+  <h1>お買い物メイト</h1>
+  <p class="lead">買い物リストを家族や仲間と共有できるアプリです。<br>書き足した物がすぐ相手に届きます。</p>
+
+  <a id="dl" class="dl" href="#">App Storeでダウンロード</a>
+  <div id="soon" class="soon"></div>
+
+  <div class="code" id="codebox" style="display:none">
+    <div class="label">紹介コード</div>
+    <div class="num" id="num"></div>
+    <button class="copy" id="copy">コードをコピー</button>
+  </div>
+
+  <ol class="how" id="how" style="display:none">
+    <li>上のボタンからアプリをダウンロードします</li>
+    <li>アプリを開いた最初の画面で「紹介コード」に上の番号を入れます</li>
+  </ol>
+
+  <p class="foot">むぎぃスタジオ ・ <a href="https://mugy-system.github.io/okaimono-mate/">プライバシーポリシー</a></p>
+</main>
+<script>
+  // App Store に出したら、ここにアプリのページのURLを入れる
+  var APP_STORE_URL = '';
+  var dl = document.getElementById('dl');
+  if (APP_STORE_URL) { dl.href = APP_STORE_URL; }
+  else { dl.classList.add('off'); dl.textContent = 'App Storeで近日公開'; document.getElementById('soon').textContent = '公開までもうしばらくお待ちください'; }
+  var c = (new URLSearchParams(location.search).get('c') || '').replace(/[^0-9]/g, '');
+  if (c.length === 8) {
+    document.getElementById('num').textContent = c;
+    document.getElementById('codebox').style.display = '';
+    document.getElementById('how').style.display = '';
+    document.getElementById('copy').onclick = function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function () { b.textContent = 'コピーしました'; })
+        .catch(function () { b.textContent = '長押しでコピーしてください'; });
+    };
+  }
+</script>
+</body>
+</html>
