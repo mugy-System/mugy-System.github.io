@@ -20,6 +20,9 @@
   .code .label { font-size: 14px; color: #2F9E6E; font-weight: 700; }
   .code .num { font-size: 34px; font-weight: 800; letter-spacing: 4px; margin: 6px 0 10px; }
   .copy { background: #2F9E6E; color: #fff; border: 0; border-radius: 12px; font-size: 15px; font-weight: 700; padding: 11px 26px; }
+  .open { display: block; background: #2F9E6E; color: #fff; text-decoration: none; font-size: 17px; font-weight: 700; padding: 16px; border-radius: 14px; margin-bottom: 12px; }
+  .how h2 { font-size: 15px; margin: 18px 0 4px; }
+  .how p { margin: 0; }
   .how { text-align: left; font-size: 14px; color: #3A4740; line-height: 1.8; margin-top: 22px; padding-left: 1.2em; }
   .foot { margin-top: 36px; font-size: 12px; color: #8A968F; }
   .foot a { color: #8A968F; }
@@ -31,6 +34,7 @@
   <h1>お買い物メイト</h1>
   <p class="lead">買い物リストを、家族や友だちと一緒に使えるアプリです。<br>書き足した物は、すぐに相手のスマホにも届きます。</p>
 
+  <a id="open" class="open" href="#" style="display:none">アプリで開いて参加する</a>
   <a id="dl" class="dl" href="#">App Storeでダウンロード</a>
   <div id="soon" class="soon"></div>
 
@@ -45,6 +49,13 @@
     <li>アプリを開くと、最初の画面に「紹介コード」の欄があります。上の番号を入れていただけるとうれしいです</li>
   </ol>
 
+  <div class="how" id="howlist" style="display:none">
+    <h2>お買い物メイトをお使いの方</h2>
+    <p>上の「アプリで開いて参加する」を押してください。開かない時は、アプリの「切り替え」を押して、招待コードを入れてください。</p>
+    <h2>まだお使いでない方</h2>
+    <p>App Storeからダウンロードし、最初の画面の「招待コードでリストに参加する」から、招待コードを入れてください。</p>
+  </div>
+
   <p class="foot">むぎぃスタジオ ・ <a href="https://mugy-system.github.io/okaimono-mate/">プライバシーポリシー</a></p>
 </main>
 <script>
@@ -53,16 +64,31 @@
   var dl = document.getElementById('dl');
   if (APP_STORE_URL) { dl.href = APP_STORE_URL; }
   else { dl.classList.add('off'); dl.textContent = 'App Storeで近日公開'; document.getElementById('soon').textContent = '公開までもうしばらくお待ちください'; }
-  var c = (new URLSearchParams(location.search).get('c') || '').replace(/[^0-9]/g, '');
-  if (c.length === 8) {
-    document.getElementById('num').textContent = c;
+  var q = new URLSearchParams(location.search);
+  var list = (q.get('list') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (list.length === 6) {
+    // リストへの招待：招待コードとアプリで開くボタン
+    document.querySelector('.lead').innerHTML = '買い物リストに招待されています。<br>書き足した物は、すぐに相手のスマホにも届きます。';
+    var op = document.getElementById('open');
+    op.href = 'okaimono://join?code=' + list;
+    op.style.display = '';
+    document.querySelector('#codebox .label').textContent = '招待コード';
+    showCode(list);
+    document.getElementById('howlist').style.display = '';
+  }
+  function showCode(v) {
+    document.getElementById('num').textContent = v;
     document.getElementById('codebox').style.display = '';
-    document.getElementById('how').style.display = '';
     document.getElementById('copy').onclick = function () {
       var b = this;
-      (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function () { b.textContent = 'コピーしました'; })
+      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { b.textContent = 'コピーしました'; })
         .catch(function () { b.textContent = '長押しでコピーしてください'; });
     };
+  }
+  var c = (new URLSearchParams(location.search).get('c') || '').replace(/[^0-9]/g, '');
+  if (list.length !== 6 && c.length === 8) {
+    showCode(c);
+    document.getElementById('how').style.display = '';
   }
 </script>
 </body>
