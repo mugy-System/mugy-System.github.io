@@ -32,7 +32,7 @@
 <main>
   <img class="icon" src="icon.png" alt="お買い物メイト">
   <h1>お買い物メイト</h1>
-  <p class="lead">買い物リストを、家族や友だちと一緒に使えるアプリです。<br>書き足した物は、すぐに相手のスマホにも届きます。</p>
+  <p class="lead">買い物リストを、家族や友だちと一緒に使えるアプリです。<br>書き足した物は、すぐに相手の端末にも届きます。</p>
 
   <a id="open" class="open" href="#" style="display:none">アプリで開いて参加する</a>
   <a id="dl" class="dl" href="#">App Storeでダウンロード</a>
@@ -68,7 +68,7 @@
   var list = (q.get('list') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (list.length === 6) {
     // リストへの招待：招待コードとアプリで開くボタン
-    document.querySelector('.lead').innerHTML = '買い物リストに招待されています。<br>書き足した物は、すぐに相手のスマホにも届きます。';
+    document.querySelector('.lead').innerHTML = '買い物リストに招待されています。<br>書き足した物は、すぐに相手の端末にも届きます。';
     var op = document.getElementById('open');
     op.href = 'okaimono://join?code=' + list;
     op.style.display = '';
